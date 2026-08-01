@@ -16,6 +16,15 @@ import net.neoforged.neoforge.network.PacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.neccl.tfc_furniture.recipe.CarpentryRecipe;
+import com.neccl.tfc_furniture.registry.Recipes;
+import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.state.BlockState;
+
+
 public class CarpentryWorkbenchScreen extends AbstractContainerScreen<CarpentryWorkbenchGui> {
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("tfc_furniture", "textures/gui/container/carpentry_workbench.png");
 
@@ -30,14 +39,10 @@ public class CarpentryWorkbenchScreen extends AbstractContainerScreen<CarpentryW
     // Список для автоматических кнопок мебели
     private final List<Button> recipeButtons = new ArrayList<>();
 
-    // ВРЕМЕННЫЙ СПИСОК: Сюда автоматически будут добавляться новые крафты
-    private final List<ItemStack> availableCrafts = List.of(
-            new ItemStack(Items.OAK_STAIRS),  // Замена Стула
-            new ItemStack(Items.OAK_SLAB),    // Замена Стола
-            new ItemStack(Items.CHEST),       // Замена Шкафа
-            new ItemStack(Items.BARREL),      // Замена Бочки
-            new ItemStack(Items.PAINTING)     // Замена Картины
-    );
+    // Динамический список доступных крафтов
+    private final List<ItemStack> availableCrafts = new ArrayList<>();
+
+
 
     public CarpentryWorkbenchScreen(CarpentryWorkbenchGui menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
@@ -67,14 +72,17 @@ public class CarpentryWorkbenchScreen extends AbstractContainerScreen<CarpentryW
         this.scrollButton.setAlpha(0.0F); // Делаем невидимым ванильный серый бокс
         this.addRenderableWidget(this.scrollButton);
 
-        // 2. Генерируем динамическую сетку кнопок для мебели
-        this.rebuildRecipeButtons();
 
         // ИСПРАВЛЕНО: При открытии экрана подгружаем рецепт, который уже сохранен на сервере в Block Entity
         if (this.menu.getBlockEntity() instanceof CarpentryWorkbenchBlockEntity workbench) {
             this.selectedRecipe = workbench.getSelectedRecipe();
         }
+
+        // 2. Генерируем динамическую сетку кнопок для мебели
+        this.rebuildRecipeButtons();
+
     }
+
 
     // МЕТОД СБОРКИ СЕТКИ (Уплотненный вариант)
     private void rebuildRecipeButtons() {
@@ -83,13 +91,33 @@ public class CarpentryWorkbenchScreen extends AbstractContainerScreen<CarpentryW
         }
         this.recipeButtons.clear();
 
+        this.availableCrafts.clear();
+
+        if (this.menu.getBlockEntity() instanceof CarpentryWorkbenchBlockEntity workbench && Minecraft.getInstance().level != null) {
+            BlockState state = workbench.getBlockState();
+            ResourceLocation blockLoc = BuiltInRegistries.BLOCK.getKey(state.getBlock());
+            String woodType = blockLoc.getPath().replace("_carpentry_bench", "");
+
+            List<RecipeHolder<CarpentryRecipe>> recipes = Minecraft.getInstance().level.getRecipeManager()
+                .getAllRecipesFor(Recipes.CARPENTRY_TYPE.get());
+
+            for (RecipeHolder<CarpentryRecipe> recipeHolder : recipes) {
+                ResourceLocation resultBase = recipeHolder.value().getResultResource();
+                ResourceLocation actualResult = ResourceLocation.fromNamespaceAndPath(resultBase.getNamespace(), woodType + "_" + resultBase.getPath());
+                Item item = BuiltInRegistries.ITEM.get(actualResult);
+                if (item != net.minecraft.world.item.Items.AIR) {
+                    this.availableCrafts.add(new ItemStack(item));
+                }
+            }
+        }
+
         int startX = 12;     // Отступ слева внутри окна чертежей
         int startY = 18;     // Отступ сверху
         int columns = 7;     // Теперь влезает 7 кнопок в ряд вместо 6!
         int buttonSize = 20; // Шаг уменьшен с 22 до 20 пикселей (кнопки стоят ближе)
 
-        for (int i = 0; i < availableCrafts.size(); i++) {
-            ItemStack item = availableCrafts.get(i);
+        for (int i = 0; i < this.availableCrafts.size(); i++) {
+            ItemStack item = this.availableCrafts.get(i);
 
             int row = i / columns;
             int col = i % columns;
@@ -117,6 +145,7 @@ public class CarpentryWorkbenchScreen extends AbstractContainerScreen<CarpentryW
             this.addRenderableWidget(itemButton);
         }
     }
+
 
     // Переключает видимость кнопок в зависимости от режима
     private void updateInterfaceState() {
@@ -146,7 +175,7 @@ public class CarpentryWorkbenchScreen extends AbstractContainerScreen<CarpentryW
             // ОТРИСОВКА ИКОНОК С УМЕНЬШЕННЫМ МАСШТАБОМ
             for (int i = 0; i < recipeButtons.size(); i++) {
                 Button btn = recipeButtons.get(i);
-                ItemStack item = availableCrafts.get(i);
+                ItemStack item = this.availableCrafts.get(i);
 
                 // Рисуем подложку-рамку (она стандартного размера 18х18)
                 guiGraphics.blit(TEXTURE, btn.getX(), btn.getY(), 176, 0, 18, 18);

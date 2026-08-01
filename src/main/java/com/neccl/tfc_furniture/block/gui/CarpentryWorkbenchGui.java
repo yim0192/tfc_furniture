@@ -35,7 +35,7 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
             checkContainerSize(new SimpleContainer(inventory.getSlots()), 5);
 
             // Перегружаем метод isActive() для каждого слота, чтобы они полностью отключались при выборе рецепта
-            this.addSlot(new SlotItemHandler(inventory, 0, 8, 20) {
+                        this.addSlot(new SlotItemHandler(inventory, 0, 8, 20) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return CarpentryWorkbenchBlockEntity.isPlanks(stack);
@@ -65,10 +65,10 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
                 }
             });
 
-            this.addSlot(new SlotItemHandler(inventory, 3, 54 , 20) {
+            this.addSlot(new SlotItemHandler(inventory, 2, 77, 20) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return CarpentryWorkbenchBlockEntity.isStick(stack);
+                    return CarpentryWorkbenchBlockEntity.isLogs(stack);
                 }
 
                 @Override
@@ -80,10 +80,10 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
                 }
             });
 
-            this.addSlot(new SlotItemHandler(inventory, 2, 77, 20) {
+            this.addSlot(new SlotItemHandler(inventory, 3, 54 , 20) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return CarpentryWorkbenchBlockEntity.isLogs(stack);
+                    return CarpentryWorkbenchBlockEntity.isStick(stack);
                 }
 
                 @Override
@@ -155,8 +155,6 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
                 }
             });
         }
-
-        // Стандартный инвентарь игрока (вызываем строго один раз!)
         addPlayerInventory(playerInventory);
         addPlayerHotbar(playerInventory);
     }
@@ -188,7 +186,20 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
                     return ItemStack.EMPTY;
                 }
             } else { // Если кликаем в инвентаре игрока — пытаемся положить в верстак, если нельзя, то в хотбар/мейн
-                if (!this.moveItemStackTo(itemstack1, 0, 7, false)) {
+                boolean moved = false;
+                if (CarpentryWorkbenchBlockEntity.isTool(itemstack1)) {
+                    moved = this.moveItemStackTo(itemstack1, 5, 7, false); // slots 5 and 6
+                } else if (CarpentryWorkbenchBlockEntity.isStick(itemstack1)) {
+                    moved = this.moveItemStackTo(itemstack1, 3, 4, false); // slot 3
+                } else if (CarpentryWorkbenchBlockEntity.isLogs(itemstack1)) {
+                    moved = this.moveItemStackTo(itemstack1, 1, 3, false); // slots 1 and 2
+                } else if (CarpentryWorkbenchBlockEntity.isPlanks(itemstack1)) {
+                    moved = this.moveItemStackTo(itemstack1, 0, 1, false); // slot 0
+                } else if (CarpentryWorkbenchBlockEntity.isGlue(itemstack1)) {
+                    moved = this.moveItemStackTo(itemstack1, 4, 5, false); // slot 4
+                }
+
+                if (!moved) {
                     // Fallback to player inventory moving (main <-> hotbar)
                     if (index < 35) {
                         if (!this.moveItemStackTo(itemstack1, 35, 44, false)) {

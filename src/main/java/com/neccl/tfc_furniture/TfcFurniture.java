@@ -29,6 +29,7 @@ public class TfcFurniture {
         Entities.register(modEventBus);
         BlockEntities.register(modEventBus);
         MenuTypes.register(modEventBus);
+        Recipes.register(modEventBus);
 
         // НОВОЕ: Вручную привязываем регистрацию экранов к шине событий мода
         modEventBus.addListener(com.neccl.tfc_furniture.event.ClientEvents::registerScreens);

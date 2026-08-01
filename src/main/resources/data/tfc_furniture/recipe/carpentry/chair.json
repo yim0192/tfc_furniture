@@ -1,0 +1,16 @@
+{
+  "type": "tfc_furniture:carpentry",
+  "lumber": {
+    "tag": "tfc:lumber"
+  },
+  "lumber_count": 2,
+  "sticks": {
+    "item": "minecraft:stick"
+  },
+  "sticks_count": 4,
+  "glue": {
+    "item": "tfc_furniture:glue"
+  },
+  "glue_count": 1,
+  "result": "tfc_furniture:chair"
+}

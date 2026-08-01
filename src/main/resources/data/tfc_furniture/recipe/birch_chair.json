@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  L",
+    "LLL",
+    "L L"
+  ],
+  "key": {
+    "L": {
+      "item": "tfc:wood/lumber/birch"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "tfc_furniture:birch_chair"
+  }
+}

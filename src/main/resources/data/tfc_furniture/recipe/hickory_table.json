@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "L": {
+      "item": "tfc:wood/stripped_log/hickory"
+    },
+    "#": {
+      "item": "tfc:wood/lumber/hickory"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "tfc_furniture:hickory_table"
+  }
+}

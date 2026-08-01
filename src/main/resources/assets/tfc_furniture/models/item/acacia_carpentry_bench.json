@@ -1,0 +1,33 @@
+{
+  "parent": "tfc_furniture:block/carpentry_workbench/carpentry_bench_item_template",
+  "textures": {
+    "texture": "tfc_furniture:block/carpentry_workbench/acacia_carpentry_bench"
+  },
+  "display": {
+    "gui": {
+      "rotation": [ 30, 315, 0 ],
+      "translation": [ 0, -2.0, 0 ],
+      "scale": [ 0.38, 0.38, 0.38 ]
+    },
+    "ground": {
+      "rotation": [ 0, 270, 0 ],
+      "translation": [ 0, 2, 0 ],
+      "scale": [ 0.25, 0.25, 0.25 ]
+    },
+    "fixed": {
+      "rotation": [ 0, 270, 0 ],
+      "translation": [ 0, 0, 0 ],
+      "scale": [ 0.45, 0.45, 0.45 ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [ 75, 135, 0 ],
+      "translation": [ 0, 1.5, 1.0 ],
+      "scale": [ 0.32, 0.32, 0.32 ]
+    },
+    "firstperson_righthand": {
+      "rotation": [ 0, 225, 0 ],
+      "translation": [ 1.0, 1.0, 0 ],
+      "scale": [ 0.35, 0.35, 0.35 ]
+    }
+  }
+}

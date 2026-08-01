@@ -1,0 +1,25 @@
+{
+  "name": "Carpentry & Comfort",
+  "icon": "tfc_furniture:oak_chair",
+  "category": "tfc:furniture_category",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "Tired of sitting on the cold, hard ground after a long day in the mines? Using lumber and stripped logs, you can craft comfortable chairs from any type of wood. To sit on a chair, simply click it with $(k:key.use) while your hand is empty."
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "tfc_furniture:oak_chair",
+      "text": "Crafting a comfortable wooden chair."
+    },
+    {
+      "type": "patchouli:text",
+      "text": "Tables can hold food! Click a table with food in your hand using $(k:key.use) to place a single portion on it. To eat directly from the table, simply use $(k:key.use) on the food. If you want to pick the food back up, hold $(k:key.sneak) + $(k:key.use) or hit it with $(k:key.attack). $(l)Eating from a table restores more hunger!$(l)"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "tfc_furniture:oak_table",
+      "text": "Crafting a sturdy wooden table."
+    }
+  ]
+}

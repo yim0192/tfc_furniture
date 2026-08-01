@@ -1,0 +1,7 @@
+{
+  "parent": "tfc_furniture:block/table/table_template_corner_outer",
+  "textures": {
+    "texture": "tfc_furniture:block/table/kapok_table_corner_outer",
+    "particle": "tfc_furniture:block/table/kapok_table_corner_outer"
+  }
+}

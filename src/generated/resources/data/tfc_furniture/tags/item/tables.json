@@ -1,0 +1,24 @@
+{
+  "values": [
+    "tfc_furniture:rosewood_table",
+    "tfc_furniture:pine_table",
+    "tfc_furniture:sequoia_table",
+    "tfc_furniture:birch_table",
+    "tfc_furniture:palm_table",
+    "tfc_furniture:douglas_fir_table",
+    "tfc_furniture:kapok_table",
+    "tfc_furniture:sycamore_table",
+    "tfc_furniture:aspen_table",
+    "tfc_furniture:mangrove_table",
+    "tfc_furniture:chestnut_table",
+    "tfc_furniture:white_cedar_table",
+    "tfc_furniture:willow_table",
+    "tfc_furniture:blackwood_table",
+    "tfc_furniture:ash_table",
+    "tfc_furniture:hickory_table",
+    "tfc_furniture:maple_table",
+    "tfc_furniture:oak_table",
+    "tfc_furniture:acacia_table",
+    "tfc_furniture:spruce_table"
+  ]
+}

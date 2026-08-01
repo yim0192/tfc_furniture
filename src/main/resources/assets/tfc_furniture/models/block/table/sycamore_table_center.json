@@ -1,0 +1,7 @@
+{
+  "parent": "tfc_furniture:block/table/table_template_center",
+  "textures": {
+    "texture": "tfc_furniture:block/table/sycamore_table_center",
+    "particle": "tfc_furniture:block/table/sycamore_table_center"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "tfc_furniture:block/table/table_template_mass_side",
+  "textures": {
+    "texture": "tfc_furniture:block/table/oak_table_mass_side",
+    "particle": "tfc_furniture:block/table/oak_table_mass_side"
+  }
+}

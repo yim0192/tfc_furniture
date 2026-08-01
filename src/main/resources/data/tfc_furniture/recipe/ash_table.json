@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "L": {
+      "item": "tfc:wood/stripped_log/ash"
+    },
+    "#": {
+      "item": "tfc:wood/lumber/ash"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "tfc_furniture:ash_table"
+  }
+}

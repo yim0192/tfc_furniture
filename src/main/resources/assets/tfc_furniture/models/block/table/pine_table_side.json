@@ -1,0 +1,7 @@
+{
+  "parent": "tfc_furniture:block/table/table_template_side",
+  "textures": {
+    "texture": "tfc_furniture:block/table/pine_table_side",
+    "particle": "tfc_furniture:block/table/pine_table_side"
+  }
+}

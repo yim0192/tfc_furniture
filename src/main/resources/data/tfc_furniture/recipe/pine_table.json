@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "L": {
+      "item": "tfc:wood/stripped_log/pine"
+    },
+    "#": {
+      "item": "tfc:wood/lumber/pine"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "tfc_furniture:pine_table"
+  }
+}

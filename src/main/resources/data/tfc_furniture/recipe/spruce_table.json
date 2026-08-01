@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "L": {
+      "item": "tfc:wood/stripped_log/spruce"
+    },
+    "#": {
+      "item": "tfc:wood/lumber/spruce"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "tfc_furniture:spruce_table"
+  }
+}

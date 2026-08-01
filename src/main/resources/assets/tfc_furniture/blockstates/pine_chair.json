@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": { "model": "tfc_furniture:block/chair/pine_chair" },
+    "facing=east":  { "model": "tfc_furniture:block/chair/pine_chair", "y": 90 },
+    "facing=south": { "model": "tfc_furniture:block/chair/pine_chair", "y": 180 },
+    "facing=west":  { "model": "tfc_furniture:block/chair/pine_chair", "y": 270 }
+  }
+}

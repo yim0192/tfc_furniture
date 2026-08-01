@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "L": {
+      "item": "tfc:wood/stripped_log/sycamore"
+    },
+    "#": {
+      "item": "tfc:wood/lumber/sycamore"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "tfc_furniture:sycamore_table"
+  }
+}

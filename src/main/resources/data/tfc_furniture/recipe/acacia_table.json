@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "L": {
+      "item": "tfc:wood/stripped_log/acacia"
+    },
+    "#": {
+      "item": "tfc:wood/lumber/acacia"
+    }
+  },
+  "result": {
+    "count": 1,
+    "id": "tfc_furniture:acacia_table"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "tfc_furniture:block/carpentry_workbench/carpentry_bench_template",
+  "textures": {
+    "texture": "tfc_furniture:block/carpentry_workbench/birch_carpentry_bench"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "facing=north,half=lower": { "model": "tfc_furniture:block/carpentry_workbench/rosewood_carpentry_bench" },
+    "facing=south,half=lower": { "model": "tfc_furniture:block/carpentry_workbench/rosewood_carpentry_bench", "y": 180 },
+    "facing=west,half=lower":  { "model": "tfc_furniture:block/carpentry_workbench/rosewood_carpentry_bench", "y": 270 },
+    "facing=east,half=lower":  { "model": "tfc_furniture:block/carpentry_workbench/rosewood_carpentry_bench", "y": 90 },
+
+    "facing=north,half=upper": { "model": "tfc_furniture:block/carpentry_workbench/rosewood_carpentry_bench_top" },
+    "facing=south,half=upper": { "model": "tfc_furniture:block/carpentry_workbench/rosewood_carpentry_bench_top", "y": 180 },
+    "facing=west,half=upper":  { "model": "tfc_furniture:block/carpentry_workbench/rosewood_carpentry_bench_top", "y": 270 },
+    "facing=east,half=upper":  { "model": "tfc_furniture:block/carpentry_workbench/rosewood_carpentry_bench_top", "y": 90 }
+  }
+}

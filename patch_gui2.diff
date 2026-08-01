@@ -1,0 +1,37 @@
+<<<<<<< SEARCH
+    // Логика быстрого перемещения предметов (Shift+Клик)
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+        ItemStack itemstack = ItemStack.EMPTY;
+        Slot slot = this.slots.get(index);
+        if (slot != null && slot.hasItem()) {
+            ItemStack itemstack1 = slot.getItem();
+            itemstack = itemstack1.copy();
+            if (index < 5) { // Если кликаем в слотах верстака — кидаем в инвентарь игрока
+                if (!this.moveItemStackTo(itemstack1, 5, 41, true)) {
+                    return ItemStack.EMPTY;
+                }
+            } else { // Если кликаем в инвентаре игрока — кидаем в первые свободные слоты верстака
+                if (!this.moveItemStackTo(itemstack1, 0, 5, false)) {
+                    return ItemStack.EMPTY;
+                }
+            }
+=======
+    // Логика быстрого перемещения предметов (Shift+Клик)
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+        ItemStack itemstack = ItemStack.EMPTY;
+        Slot slot = this.slots.get(index);
+        if (slot != null && slot.hasItem()) {
+            ItemStack itemstack1 = slot.getItem();
+            itemstack = itemstack1.copy();
+            if (index < 8) { // Если кликаем в слотах верстака — кидаем в инвентарь игрока
+                if (!this.moveItemStackTo(itemstack1, 8, 44, true)) {
+                    return ItemStack.EMPTY;
+                }
+            } else { // Если кликаем в инвентаре игрока — кидаем в первые свободные слоты верстака
+                if (!this.moveItemStackTo(itemstack1, 0, 8, false)) {
+                    return ItemStack.EMPTY;
+                }
+            }
+>>>>>>> REPLACE

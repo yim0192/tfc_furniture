@@ -23,7 +23,49 @@ public class CarpentryWorkbenchBlockEntity extends BlockEntity {
     public static final int SLOT_TOOL_2 = 6;
     public static final int SLOT_RESULT = 7;
 
+    public static boolean isPlanks(ItemStack stack) {
+        return stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "planks"))) ||
+               stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tfc", "lumber/planks")));
+    }
+
+    public static boolean isLogs(ItemStack stack) {
+        return stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "logs"))) ||
+               stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "woods"))) ||
+               stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tfc", "firepit_fuel/logs")));
+    }
+
+    public static boolean isStick(ItemStack stack) {
+        return stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "sticks"))) ||
+               stack.is(net.minecraft.world.item.Items.STICK);
+    }
+
+    public static boolean isGlue(ItemStack stack) {
+        net.minecraft.resources.ResourceLocation loc = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem());
+        return (loc.getNamespace().equals("tfc_furniture") && (loc.getPath().equals("glue") || loc.getPath().equals("epoxy_resin"))) ||
+               (loc.getNamespace().equals("tfc") && loc.getPath().equals("glue"));
+    }
+
+    public static boolean isTool(ItemStack stack) {
+        return stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "tools"))) ||
+               stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tfc", "saws"))) ||
+               stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tfc", "axes"))) ||
+               stack.is(net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tfc", "hammers")));
+    }
+
     private final ItemStackHandler inventory = new ItemStackHandler(8) {
+        @Override
+        public boolean isItemValid(int slot, @Nonnull ItemStack stack) {
+            return switch (slot) {
+                case SLOT_PLANKS -> isPlanks(stack);
+                case SLOT_BLOCK_1, SLOT_BLOCK_2 -> isLogs(stack);
+                case SLOT_STICK -> isStick(stack);
+                case SLOT_GLUE -> isGlue(stack);
+                case SLOT_TOOL_1, SLOT_TOOL_2 -> isTool(stack);
+                case SLOT_RESULT -> false;
+                default -> super.isItemValid(slot, stack);
+            };
+        }
+
         @Override
         protected void onContentsChanged(int slot) {
             setChanged();

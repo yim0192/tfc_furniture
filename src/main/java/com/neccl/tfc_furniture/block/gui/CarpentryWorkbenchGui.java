@@ -65,7 +65,7 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
                 }
             });
 
-            this.addSlot(new SlotItemHandler(inventory, 2, 77, 20) {
+            this.addSlot(new SlotItemHandler(inventory, 2, 54, 20) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return CarpentryWorkbenchBlockEntity.isLogs(stack);
@@ -80,7 +80,7 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
                 }
             });
 
-            this.addSlot(new SlotItemHandler(inventory, 3, 54 , 20) {
+            this.addSlot(new SlotItemHandler(inventory, 3, 77, 20) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return CarpentryWorkbenchBlockEntity.isStick(stack);
@@ -190,13 +190,13 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
                 if (CarpentryWorkbenchBlockEntity.isTool(itemstack1)) {
                     moved = this.moveItemStackTo(itemstack1, 5, 7, false); // slots 5 and 6
                 } else if (CarpentryWorkbenchBlockEntity.isStick(itemstack1)) {
-                    moved = this.moveItemStackTo(itemstack1, 3, 4, false); // slot 3
+                    moved = this.moveItemStackTo(itemstack1, 3, 4, false); // slot 3 (Палки)
+                } else if (CarpentryWorkbenchBlockEntity.isGlue(itemstack1)) {
+                    moved = this.moveItemStackTo(itemstack1, 4, 5, false); // slot 4 (Клей)
                 } else if (CarpentryWorkbenchBlockEntity.isLogs(itemstack1)) {
                     moved = this.moveItemStackTo(itemstack1, 1, 3, false); // slots 1 and 2
                 } else if (CarpentryWorkbenchBlockEntity.isPlanks(itemstack1)) {
                     moved = this.moveItemStackTo(itemstack1, 0, 1, false); // slot 0
-                } else if (CarpentryWorkbenchBlockEntity.isGlue(itemstack1)) {
-                    moved = this.moveItemStackTo(itemstack1, 4, 5, false); // slot 4
                 }
 
                 if (!moved) {

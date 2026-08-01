@@ -187,9 +187,18 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
                 if (!this.moveItemStackTo(itemstack1, 8, 44, true)) {
                     return ItemStack.EMPTY;
                 }
-            } else { // Если кликаем в инвентаре игрока — кидаем в первые свободные слоты верстака
-                if (!this.moveItemStackTo(itemstack1, 0, 8, false)) {
-                    return ItemStack.EMPTY;
+            } else { // Если кликаем в инвентаре игрока — пытаемся положить в верстак, если нельзя, то в хотбар/мейн
+                if (!this.moveItemStackTo(itemstack1, 0, 7, false)) {
+                    // Fallback to player inventory moving (main <-> hotbar)
+                    if (index < 35) {
+                        if (!this.moveItemStackTo(itemstack1, 35, 44, false)) {
+                            return ItemStack.EMPTY;
+                        }
+                    } else if (index < 44) {
+                        if (!this.moveItemStackTo(itemstack1, 8, 35, false)) {
+                            return ItemStack.EMPTY;
+                        }
+                    }
                 }
             }
 
@@ -198,6 +207,10 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
             } else {
                 slot.setChanged();
             }
+            if (itemstack1.getCount() == itemstack.getCount()) {
+                return ItemStack.EMPTY;
+            }
+            slot.onTake(player, itemstack1);
         }
         return itemstack;
     }

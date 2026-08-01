@@ -37,6 +37,11 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
             // Перегружаем метод isActive() для каждого слота, чтобы они полностью отключались при выборе рецепта
             this.addSlot(new SlotItemHandler(inventory, 0, 8, 20) {
                 @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return CarpentryWorkbenchBlockEntity.isPlanks(stack);
+                }
+
+                @Override
                 public boolean isActive() {
                     if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
                         return !screen.isSelectingRecipe(); // Выключен, если открыто меню чертежей
@@ -46,6 +51,11 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
             });
 
             this.addSlot(new SlotItemHandler(inventory, 1, 31, 20) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return CarpentryWorkbenchBlockEntity.isLogs(stack);
+                }
+
                 @Override
                 public boolean isActive() {
                     if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
@@ -57,6 +67,11 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
 
             this.addSlot(new SlotItemHandler(inventory, 3, 54 , 20) {
                 @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return CarpentryWorkbenchBlockEntity.isStick(stack);
+                }
+
+                @Override
                 public boolean isActive() {
                     if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
                         return !screen.isSelectingRecipe();
@@ -67,6 +82,11 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
 
             this.addSlot(new SlotItemHandler(inventory, 2, 77, 20) {
                 @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return CarpentryWorkbenchBlockEntity.isLogs(stack);
+                }
+
+                @Override
                 public boolean isActive() {
                     if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
                         return !screen.isSelectingRecipe();
@@ -76,6 +96,56 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
             });
 
             this.addSlot(new SlotItemHandler(inventory, 4, 100, 20) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return CarpentryWorkbenchBlockEntity.isGlue(stack);
+                }
+
+                @Override
+                public boolean isActive() {
+                    if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
+                        return !screen.isSelectingRecipe();
+                    }
+                    return super.isActive();
+                }
+            });
+
+            this.addSlot(new SlotItemHandler(inventory, 5, -100, -100) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return CarpentryWorkbenchBlockEntity.isTool(stack);
+                }
+
+                @Override
+                public boolean isActive() {
+                    if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
+                        return !screen.isSelectingRecipe();
+                    }
+                    return super.isActive();
+                }
+            });
+
+            this.addSlot(new SlotItemHandler(inventory, 6, -100, -100) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return CarpentryWorkbenchBlockEntity.isTool(stack);
+                }
+
+                @Override
+                public boolean isActive() {
+                    if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
+                        return !screen.isSelectingRecipe();
+                    }
+                    return super.isActive();
+                }
+            });
+
+            this.addSlot(new SlotItemHandler(inventory, 7, -100, -100) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return false;
+                }
+
                 @Override
                 public boolean isActive() {
                     if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
@@ -113,12 +183,12 @@ public class CarpentryWorkbenchGui extends AbstractContainerMenu {
         if (slot != null && slot.hasItem()) {
             ItemStack itemstack1 = slot.getItem();
             itemstack = itemstack1.copy();
-            if (index < 5) { // Если кликаем в слотах верстака — кидаем в инвентарь игрока
-                if (!this.moveItemStackTo(itemstack1, 5, 41, true)) {
+            if (index < 8) { // Если кликаем в слотах верстака — кидаем в инвентарь игрока
+                if (!this.moveItemStackTo(itemstack1, 8, 44, true)) {
                     return ItemStack.EMPTY;
                 }
             } else { // Если кликаем в инвентаре игрока — кидаем в первые свободные слоты верстака
-                if (!this.moveItemStackTo(itemstack1, 0, 5, false)) {
+                if (!this.moveItemStackTo(itemstack1, 0, 8, false)) {
                     return ItemStack.EMPTY;
                 }
             }

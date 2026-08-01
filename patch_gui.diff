@@ -1,0 +1,78 @@
+<<<<<<< SEARCH
+            this.addSlot(new SlotItemHandler(inventory, 4, 100, 20) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return CarpentryWorkbenchBlockEntity.isGlue(stack);
+                }
+
+                @Override
+                public boolean isActive() {
+                    if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
+                        return !screen.isSelectingRecipe();
+                    }
+                    return super.isActive();
+                }
+            });
+        }
+=======
+            this.addSlot(new SlotItemHandler(inventory, 4, 100, 20) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return CarpentryWorkbenchBlockEntity.isGlue(stack);
+                }
+
+                @Override
+                public boolean isActive() {
+                    if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
+                        return !screen.isSelectingRecipe();
+                    }
+                    return super.isActive();
+                }
+            });
+
+            this.addSlot(new SlotItemHandler(inventory, 5, -100, -100) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return CarpentryWorkbenchBlockEntity.isTool(stack);
+                }
+
+                @Override
+                public boolean isActive() {
+                    if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
+                        return !screen.isSelectingRecipe();
+                    }
+                    return super.isActive();
+                }
+            });
+
+            this.addSlot(new SlotItemHandler(inventory, 6, -100, -100) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return CarpentryWorkbenchBlockEntity.isTool(stack);
+                }
+
+                @Override
+                public boolean isActive() {
+                    if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
+                        return !screen.isSelectingRecipe();
+                    }
+                    return super.isActive();
+                }
+            });
+
+            this.addSlot(new SlotItemHandler(inventory, 7, -100, -100) {
+                @Override
+                public boolean mayPlace(ItemStack stack) {
+                    return false;
+                }
+
+                @Override
+                public boolean isActive() {
+                    if (net.minecraft.client.Minecraft.getInstance().screen instanceof CarpentryWorkbenchScreen screen) {
+                        return !screen.isSelectingRecipe();
+                    }
+                    return super.isActive();
+                }
+            });
+        }
+>>>>>>> REPLACE

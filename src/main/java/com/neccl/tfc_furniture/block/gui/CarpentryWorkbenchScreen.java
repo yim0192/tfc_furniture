@@ -210,7 +210,7 @@ public class CarpentryWorkbenchScreen extends AbstractContainerScreen<CarpentryW
     // БЕЗОПАСНОЕ СКРЫТИЕ СЛОТОВ (Без использования ломающегося .x или setX)
     @Override
     protected void renderSlot(GuiGraphics guiGraphics, Slot slot) {
-        if (this.isSelectingRecipe && slot.index < 5) {
+        if (this.isSelectingRecipe && slot.index < 8) {
             return; // Не рисуем предметы верстака, когда открыты чертежи
         }
         super.renderSlot(guiGraphics, slot);
